@@ -1,12 +1,15 @@
-const path = require('path')
-const { ProvidePlugin } = require('webpack')
-const HtmlWebpackPlugin = require('html-webpack-plugin')
+const path = require("path");
+const { ProvidePlugin } = require("webpack");
 
 module.exports = {
-  entry: path.join(__dirname, 'src', 'index.js'),
+  entry: "./src/index.html",
   output: {
-    path: path.resolve(__dirname, 'dist'),
-    filename: 'app.bundle.js',
+    path: path.resolve(__dirname, "dist"),
+    filename: "app.bundle.js",
+    clean: true,
+  },
+  experiments: {
+    html: true,
   },
   module: {
     rules: [
@@ -14,38 +17,26 @@ module.exports = {
         test: /\.js$/,
         exclude: /node_modules/,
         use: {
-          loader: 'babel-loader',
+          loader: "babel-loader",
         },
       },
       {
         test: /\.s[ac]ss$/,
-        use: ['style-loader', 'css-loader', 'sass-loader'],
+        use: ["style-loader", "css-loader", "sass-loader"],
       },
       {
-        test: /\.(png|webp|woff|woff2|ttf|eot)$/,
-        use: 'file-loader',
+        test: /\.(png|webp|woff|woff2|ttf|eot)$/i,
+        type: "asset/resource",
       },
       {
         test: /\.svg$/i,
-        use: ['@svgr/webpack'],
-      },
-      {
-        test: /\.html$/,
-        use: [
-          {
-            loader: 'html-loader',
-          },
-        ],
+        use: ["@svgr/webpack"],
       },
     ],
   },
   plugins: [
-    new HtmlWebpackPlugin({
-      template: path.join(__dirname, 'src', 'index.html'),
-      favicon: path.join(__dirname, 'src', 'favicon.webp'),
-    }),
     new ProvidePlugin({
-      React: 'react',
+      React: "react",
     }),
   ],
-}
+};
