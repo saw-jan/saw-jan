@@ -23,7 +23,7 @@
     "gh-pages": "^6.3.0",
     "html-loader": "^5.1.0",
     "html-minifier-terser": "^7.2.0",
-    "html-webpack-plugin": "^5.6.6",
+    "html-webpack-plugin": "^5.6.8",
     "sass": "^1.98.0",
     "sass-loader": "^16.0.7",
     "style-loader": "^4.0.0",
